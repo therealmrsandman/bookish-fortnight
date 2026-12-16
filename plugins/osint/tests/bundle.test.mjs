@@ -23,3 +23,16 @@ test(".mcp.json server starts from a copy with no node_modules", async () => {
     await client.close();
   }
 });
+
+test("bundled server reports the plugin.json version", async () => {
+  const { version } = JSON.parse(await readFile(join(pluginDir, ".claude-plugin", "plugin.json"), "utf8"));
+  const copy = await mkdtemp(join(tmpdir(), "osint-version-"));
+  await cp(join(pluginDir, "dist"), join(copy, "dist"), { recursive: true });
+  const client = new Client({ name: "t", version: "0" });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(copy, "dist", "server.mjs")], cwd: copy, env: { ...process.env, OSINT_ROOT: copy } }));
+  try {
+    assert.equal(client.getServerVersion().version, version);
+  } finally {
+    await client.close();
+  }
+});

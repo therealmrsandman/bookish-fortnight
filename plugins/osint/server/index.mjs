@@ -9,6 +9,7 @@ import { buildReport } from "./report.mjs";
 import { capturePage } from "./capture.mjs";
 import { geocode } from "./places.mjs";
 import { codeSearch, normalizeTarget } from "./exposure.mjs";
+import plugin from "../.claude-plugin/plugin.json" with { type: "json" };
 
 const root = () => process.env.OSINT_ROOT || process.cwd();
 const caseArg = z.string().describe("Case name: lowercase letters, digits, hyphens (e.g. acme-domains)");
@@ -23,7 +24,7 @@ function wrap(fn) {
   };
 }
 
-const server = new McpServer({ name: "osint", version: "0.1.0" });
+const server = new McpServer({ name: "osint", version: plugin.version });
 
 server.registerTool(
   "evidence_save",
