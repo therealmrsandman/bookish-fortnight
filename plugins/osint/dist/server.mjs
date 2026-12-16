@@ -37451,6 +37451,17 @@ async function codeSearch({ target, token, perPage = 30, fetchImpl, ...net }) {
   return { type: t.type, total_count: total, incomplete: !!data.incomplete_results, truncated: total > items.length, items };
 }
 
+// .claude-plugin/plugin.json
+var plugin_default = {
+  name: "osint",
+  version: "0.1.2",
+  description: "Evidence-first OSINT: passive lookups, cited reports with coverage and uncertainty.",
+  author: {
+    name: "therealmrsandman",
+    url: "https://github.com/therealmrsandman"
+  }
+};
+
 // server/index.mjs
 var root = () => process.env.OSINT_ROOT || process.cwd();
 var caseArg = external_exports.string().describe("Case name: lowercase letters, digits, hyphens (e.g. acme-domains)");
@@ -37463,7 +37474,7 @@ function wrap(fn) {
     }
   };
 }
-var server = new McpServer({ name: "osint", version: "0.1.0" });
+var server = new McpServer({ name: "osint", version: plugin_default.version });
 server.registerTool(
   "evidence_save",
   {
