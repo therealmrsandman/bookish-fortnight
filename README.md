@@ -1,39 +1,31 @@
-<h1 align="center">Hi, I’m mrsandman 👋</h1>
+# mrsandman-osint
 
-<p align="center"><em>Learning to code in public, one small project at a time.</em></p>
+A Claude Code plugin marketplace with one plugin: **osint**, evidence-first open-source intelligence.
 
-<p align="center">
-  <img alt="status: learning" src="https://img.shields.io/badge/status-learning-brightgreen?style=for-the-badge" />
-  <img alt="focus: Claude Code plugins" src="https://img.shields.io/badge/focus-Claude%20Code%20plugins-blueviolet?style=for-the-badge" />
-  <img alt="open to tips and advice" src="https://img.shields.io/badge/open%20to-tips%20%26%20advice-orange?style=for-the-badge" />
-</p>
+- **Passive lookups only:** DNS, RDAP, certificate transparency, Wayback Machine, public page and map capture, geocoding. No port scanning or probing.
+- **Every finding is saved as evidence** with its source, fetch time and SHA-256 hash.
+- **Reports cite that evidence** and state their coverage and uncertainty.
 
-## 🌱 About me
+## Install
 
-- 🧑‍💻 I’m just starting out with coding. This is a side project I decided to explore properly.
-- 🧰 I build small tools for Claude Code that make long sessions cheaper and easier to follow.
-- 🤔 I’m always looking for help understanding programming languages, so any tips are very welcome.
+```
+/plugin marketplace add therealmrsandman/bookish-fortnight
+/plugin install osint@mrsandman-osint
+```
 
-## 🔌 What I’m building
+See [`plugins/osint/README.md`](plugins/osint/README.md) for the tools, case layout and guardrails.
 
-| Plugin | What it does |
+The token plugins (token-meter, token-efficiency-routing) live in the main marketplace: <https://github.com/therealmrsandman/therealmrsandman>.
+
+## Repository layout
+
+| Path | What it holds |
 | --- | --- |
-| [**token-meter**](plugins/token-meter/) | A one-line meter above the prompt for context fill, cost and budget. |
-| [**token-efficiency-routing**](plugins/token-efficiency-routing/) | Memory recall, model-routed agents and the `/token-report` command. |
+| `.claude-plugin/marketplace.json` | Marketplace manifest (`mrsandman-osint`) |
+| `plugins/osint/` | The osint plugin: MCP server source, bundled `dist/`, tests |
+| `docs/superpowers/` | Design specs and plans |
+| `.github/workflows/` | CI: validation, tests, live and exposure checks, CodeQL |
 
-## ⚡ Quick start
+## Project
 
-Add the marketplace in Claude Code:
-
-```
-/plugin marketplace add therealmrsandman/therealmrsandman
-```
-
-## 🤝 Let’s connect
-
-- 💬 Got advice for a beginner? Start a [discussion](https://github.com/therealmrsandman/therealmrsandman/discussions) or open an [issue](https://github.com/therealmrsandman/therealmrsandman/issues).
-- 📚 Repo docs: [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
-
----
-
-<sub>✨ This is a special repository: its <code>README.md</code> appears on my GitHub profile.</sub>
+[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Accessibility](ACCESSIBILITY.md) · [License](LICENSE)

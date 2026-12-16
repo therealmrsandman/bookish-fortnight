@@ -8,10 +8,17 @@
         "source": "github",
         "repo": "therealmrsandman/therealmrsandman"
       }
+    },
+    "mrsandman-osint": {
+      "source": {
+        "source": "github",
+        "repo": "therealmrsandman/bookish-fortnight"
+      }
     }
   },
   "enabledPlugins": {
     "token-efficiency-routing@therealmrsandman": true,
-    "token-meter@therealmrsandman": true
+    "token-meter@therealmrsandman": true,
+    "osint@mrsandman-osint": true
   }
 }

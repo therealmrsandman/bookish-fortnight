@@ -9,21 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  token-efficiency-routing:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Syntax check
-        working-directory: plugins/token-efficiency-routing
-        run: python3 -m py_compile scripts/*.py tests/*.py
-      - name: Hook tests
-        working-directory: plugins/token-efficiency-routing
-        run: python3 -B tests/test_hooks.py
-
-  token-meter:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,14 +18,10 @@ jobs:
           node-version: "22"
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code@2.1.332
-      - name: Validate plugins
+      - name: Validate marketplace and plugin
         run: |
-          claude plugin validate plugins/token-meter
-          claude plugin validate plugins/token-efficiency-routing
+          claude plugin validate .
           claude plugin validate plugins/osint
-      - name: Plugin tests
-        working-directory: plugins/token-meter
-        run: claude plugin test .
 
   osint:
     runs-on: ubuntu-latest
@@ -57,17 +39,3 @@ jobs:
       - name: Bundle is up to date
         working-directory: plugins/osint
         run: npm run build && git diff --exit-code dist/
-
-  dashboard:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Install Playwright
-        run: |
-          npm install --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium
-      - name: Dashboard editor tests
-        run: node tools/dashboard/dashboard-editors.test.js
