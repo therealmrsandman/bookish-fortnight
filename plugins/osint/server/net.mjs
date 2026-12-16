@@ -1,6 +1,6 @@
 import { domainToASCII } from "node:url";
 // The only way out to the network: fixed User-Agent, timeout, per-host spacing.
-export const USER_AGENT = "osint-plugin/0.1 (+https://github.com/therealmrsandman/therealmrsandman)";
+export const USER_AGENT = "osint-plugin/0.1 (+https://github.com/therealmrsandman/bookish-fortnight)";
 
 const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/;
 const lastStart = new Map();

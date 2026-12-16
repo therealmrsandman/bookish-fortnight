@@ -1,19 +1,10 @@
 {
-  "name": "therealmrsandman",
+  "name": "mrsandman-osint",
   "owner": {
     "name": "therealmrsandman"
   },
-  "description": "Claude Code plugins: token-meter (a live context meter, budgets and auto-compact), token-efficiency-routing (memory recall, model routing, /token-report), and osint (evidence-first OSINT with cited reports).",
+  "description": "Claude Code plugin marketplace for osint: evidence-first OSINT with passive lookups and cited reports.",
   "plugins": [
-    {
-      "name": "token-meter",
-      "source": "./plugins/token-meter"
-    },
-    {
-      "name": "token-efficiency-routing",
-      "source": "./plugins/token-efficiency-routing",
-      "description": "Keeps context to the minimum a task needs: auto memory recall, model-routed agents, and /token-report."
-    },
     {
       "name": "osint",
       "source": "./plugins/osint",

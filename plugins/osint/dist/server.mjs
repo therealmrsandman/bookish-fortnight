@@ -36748,7 +36748,7 @@ import dns from "node:dns";
 
 // server/net.mjs
 import { domainToASCII } from "node:url";
-var USER_AGENT = "osint-plugin/0.1 (+https://github.com/therealmrsandman/therealmrsandman)";
+var USER_AGENT = "osint-plugin/0.1 (+https://github.com/therealmrsandman/bookish-fortnight)";
 var DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/;
 var lastStart = /* @__PURE__ */ new Map();
 function normalizeDomain(input2, { underscore = false } = {}) {
